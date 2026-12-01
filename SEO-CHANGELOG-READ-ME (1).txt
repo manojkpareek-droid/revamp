@@ -1,0 +1,35 @@
+SEO UPDATE — 17 NOVEMBER 2026
+================================
+
+Source: uploaded files (36).zip (containing manojpareek-site-update.zip), .htaccess, robots.txt and llms.txt.
+Scope: on-page and technical SEO; CSS and images left unchanged.
+
+UPDATED
+- index.html: clearer service-focused H1, title and meta description; Person/Organization/WebSite structured data.
+- about.html: Person and Organization structured data.
+- subscription-plans.html: corrected outdated "email draft" instruction to match form action submit-request.php; updated title.
+- blog-how-to-read-a-drhp.html and blog-fcnr-listed-banks.html: BlogPosting structured data (no invented publication dates).
+- model-portfolio.html: noindex,follow while page contains only "To be launched...".
+- sitemap.xml: removed noindexed model-portfolio.html.
+- .htaccess: force HTTPS and non-www, redirect direct /index.html requests to /, and preserve original cPanel PHP handler.
+- robots.txt and llms.txt: preserved as uploaded.
+
+ALREADY GOOD / PRESERVED
+- Every provided HTML page already had a canonical tag and a meta description.
+- Most pages already had an explicit robots index directive, and each page had one H1.
+- Existing design, inline CSS, image references, scripts, navigation, KYC forms and report links were not removed.
+
+DEPLOYMENT
+1. Make a backup of public_html/.htaccess and all existing .html files.
+2. Upload only the revised files from this ZIP to public_html (do NOT delete other files).
+3. IMPORTANT: This ZIP intentionally does not contain backend .php or .js used by live forms; leave those on the server.
+4. Verify redirects: http://, https://www., and /index.html should resolve to https://manojpareek.in/.
+5. Verify subscription form and contact form manually. Actual backend submission not testable from source package.
+6. Check Google Search Console URL inspection for the homepage and submit sitemap.xml.
+7. When model portfolio is launched, revert its robots directive to index,follow and restore URL to sitemap.xml.
+
+CAUTIONS
+- Confirm with hosting that HTTPS is reported in %{HTTPS}; reverse-proxy setups sometimes need adjusted rules.
+- Structured data is descriptive, not a promise of rich results.
+- The noindex on model portfolio is a deliberate temporary SEO recommendation. Remove if you prefer the page indexable before launch.
+- No Google Search Console, server status or backend functionality was tested.

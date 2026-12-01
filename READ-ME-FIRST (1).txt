@@ -1,0 +1,15 @@
+REVISED ONBOARDING HTML — 17 NOVEMBER 2026
+
+FILES (use these filenames in public_html):
+- privacy-policy.html: corrects inaccurate assertion that PAN is never collected; updates collection, purpose, consent and retention wording.
+- subscription-plans.html: separates enquiry/privacy consent from subsequent RA service terms/MITC; preserves form fields, IDs, CSS, scripts and submission endpoint.
+- kyc.html: clarifies data-use consent and that KYC submission is not approval or activation; preserves form fields, CSS, scripts and submission endpoint.
+
+IMPORTANT BEFORE DEPLOYMENT:
+1. Back up current files. Replace ONLY these three files. No PHP file is included or changed.
+2. The subscription backend imports REQUEST_CONSENT from members/_requests.php and archives consent_text and consent_version. The visible checkbox wording has changed, so UPDATE THE SERVER-SIDE CONSENT TEXT AND VERSION to match BEFORE accepting new submissions. Do not change the consent_version of already archived requests. The current _requests.php was not supplied in this upload.
+3. The KYC backend currently records consent=true rather than the precise consent wording/version. For evidence of what applicants accepted, update the PHP backend separately to log consent_text and consent_version for new KYC submissions. This package does NOT implement that backend change.
+4. Check the actual Privacy Policy against hosting/data processors, retention periods and applicable data protection obligations. The text is not a legal compliance certificate.
+5. Test desktop/mobile, keyboard operation, browser validation, request submission, KYC, email notifications and automatic acknowledgements on staging before publishing.
+6. The annual plan payment collection structure and service/MITC acceptance process still require review; HTML text alone does not fix the workflow.
+7. No paragraphs were right-aligned; left-aligned text is easier to read for English language visitors. Existing styling is unchanged.

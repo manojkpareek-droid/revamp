@@ -1,0 +1,21 @@
+# SEO canonical domain rules; retain cPanel's PHP handler below.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Redirect explicit requests for /index.html to the preferred homepage.
+  # THE_REQUEST avoids redirecting Apache's internal DirectoryIndex rewrite.
+  RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
+  RewriteRule ^index\.html$ https://manojpareek.in/ [R=301,L,NE]
+
+  # Enforce HTTPS and non-www for all requests.
+  RewriteCond %{HTTPS} !=on [OR]
+  RewriteCond %{HTTP_HOST} !^manojpareek\.in$ [NC]
+  RewriteRule ^ https://manojpareek.in%{REQUEST_URI} [R=301,L,NE]
+</IfModule>
+
+# php -- BEGIN cPanel-generated handler, do not edit
+# Set the “ea-php84” package as the default “PHP” programming language.
+<IfModule mime_module>
+  AddHandler application/x-httpd-ea-php84___lsphp .php .php8 .phtml
+</IfModule>
+# php -- END cPanel-generated handler, do not edit

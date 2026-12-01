@@ -1,0 +1,34 @@
+{
+  "summary": {
+    "pages": 19,
+    "img_without_alt": 0,
+    "form_controls_without_names": 0,
+    "missing_headings": 0,
+    "broken_internal_html_links": 0,
+    "missing_main": 0,
+    "duplicate_ids": 0,
+    "buttons_without_names": 0,
+    "anchors_without_names": 0
+  },
+  "page_issues": {
+    "about.html": [],
+    "accessibility-statement.html": [],
+    "blog-fcnr-listed-banks.html": [],
+    "blog-how-to-read-a-drhp.html": [],
+    "blog.html": [],
+    "contact.html": [],
+    "disclosures.html": [],
+    "grievance-redressal.html": [],
+    "index.html": [],
+    "indian-equity-research-nri.html": [],
+    "investor-charter.html": [],
+    "kyc.html": [],
+    "methodology.html": [],
+    "model-portfolio.html": [],
+    "privacy-policy.html": [],
+    "research.html": [],
+    "stock-recommendations-india.html": [],
+    "subscription-plans.html": [],
+    "terms.html": []
+  }
+}

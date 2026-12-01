@@ -1,0 +1,11 @@
+KYC page deployment notes
+
+1. Upload the HTML files and sitemap.xml to your website root, replacing the current versions.
+2. Upload submit-kyc.php beside kyc.html. PHP 8.1+ with fileinfo and mail() enabled is required.
+3. Configure KYC_STORAGE_DIR in the hosting PHP environment to a directory OUTSIDE the public web root, writable by PHP. If unset, the handler uses a private_kyc_submissions folder one level above the site folder and refuses a path inside DOCUMENT_ROOT.
+4. Ensure the form page is served over HTTPS. Configure PHP upload_max_filesize to at least 10M and post_max_size to at least 24M.
+5. The handler stores the submitted profile, PAN details, and PAN document in the private directory with restrictive file permissions. It does not collect or store Aadhaar data. The email to support@manojpareek.in contains only the submission reference, not identity details or attachments. Review your retention and deletion process and restrict hosting-panel access to this directory. The KYC intake form does not itself complete identity/address verification; configure and follow your accepted secure KYC verification route for that step.
+6. Confirm your hosting mail is configured so PHP mail() can deliver the notification. If not, submissions remain stored and the thank-you page says that notification failed.
+7. Before going live, confirm that your privacy notice, retention period, and KYC process match your applicable regulatory obligations. The page states Aadhaar is voluntary and is not collected in this form. SEBI’s KYC Master Circular says Aadhaar use is optional and voluntary and restricts intermediaries from storing Aadhaar numbers; use an accepted secure process for identity/address verification.
+
+The form is a PHP-backed upload and will not submit correctly from a static-only host.
